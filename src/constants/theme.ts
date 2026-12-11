@@ -24,6 +24,18 @@ export const Colors = {
   },
 } as const;
 
+export const Brand = {
+  primary: "#A855F7",
+  primaryLight: "#C084FC",
+  primaryDark: "#7E22CE",
+  accent: "#F472B6",
+  accentHover: "#EC4899",
+  star: "#FBBF24",
+  foreground: "#FFFFFF",
+  muted: "#E9D5FF",
+  lavender: "#F5F3FF",
+} as const;
+
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({

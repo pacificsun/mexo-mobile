@@ -25,16 +25,30 @@ export const Colors = {
 } as const;
 
 export const Brand = {
+  background: "#16121F",
+  surface: "#221B32",
+  surfaceElevated: "#2C2340",
   primary: "#A855F7",
-  primaryLight: "#C084FC",
-  primaryDark: "#7E22CE",
-  accent: "#F472B6",
-  accentHover: "#EC4899",
-  star: "#FBBF24",
-  foreground: "#FFFFFF",
-  muted: "#E9D5FF",
-  lavender: "#F5F3FF",
+  accent: "#EC4899",
+  accentGradient: ["#8B5CF6", "#EC4899"],
+  textPrimary: "#FFFFFF",
+  textSecondary: "#C4B5FD",
+  textMuted: "#8B7AA8",
+  border: "#3D3354",
+  error: "#F472B6",
+  success: "#A78BFA",
 } as const;
+
+export const accentGradientImage = [
+  {
+    type: "linear-gradient" as const,
+    direction: "to right",
+    colorStops: [
+      { color: Brand.accentGradient[0] },
+      { color: Brand.accentGradient[1] },
+    ],
+  },
+];
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 

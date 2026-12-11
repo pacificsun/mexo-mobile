@@ -1,13 +1,8 @@
+import { router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef, useState } from "react";
-import {
-  AccessibilityInfo,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { AccessibilityInfo, StyleSheet, Text, View } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
@@ -18,6 +13,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Button } from "@/components/auth/button";
 import { Brand, Spacing } from "@/constants/theme";
 
 const FLIP_DURATION = 2400;
@@ -29,11 +25,7 @@ const CIRCLES = [
   { size: 200, opacity: 0.6 },
 ] as const;
 
-type BrandSplashProps = {
-  onGetStarted: () => void;
-};
-
-export function BrandSplash({ onGetStarted }: BrandSplashProps) {
+export function BrandSplash() {
   const insets = useSafeAreaInsets();
   const rotation = useSharedValue(0);
   const didHideNativeSplash = useRef(false);
@@ -105,12 +97,7 @@ export function BrandSplash({ onGetStarted }: BrandSplashProps) {
   };
 
   return (
-    <View
-      accessibilityViewIsModal
-      pointerEvents="auto"
-      style={styles.overlay}
-      onLayout={onLayout}
-    >
+    <View style={styles.screen} onLayout={onLayout}>
       <StatusBar style="light" />
       <View pointerEvents="none" style={styles.decoration}>
         {CIRCLES.map((circle) => (
@@ -134,17 +121,14 @@ export function BrandSplash({ onGetStarted }: BrandSplashProps) {
           ★
         </Text>
         <Text
-          style={[
-            styles.star,
-            styles.starTopRight,
-            { top: insets.top + 48, color: Brand.star },
-          ]}
+          style={[styles.star, styles.starTopRight, { top: insets.top + 48 }]}
         >
           ★
         </Text>
         <Text style={[styles.star, styles.starLowerLeft]}>★</Text>
       </View>
       <View pointerEvents="none" style={styles.center}>
+        <View style={styles.glow} />
         <View style={styles.stage}>
           <Animated.View style={[styles.face, frontStyle]}>
             <Text style={styles.word}>Me</Text>
@@ -155,32 +139,22 @@ export function BrandSplash({ onGetStarted }: BrandSplashProps) {
             </Animated.View>
           ) : null}
         </View>
-        <Text style={styles.tagline}>Self Care</Text>
+        <Text style={styles.tagline}>Self Love</Text>
       </View>
       <View
         style={[styles.bottom, { paddingBottom: insets.bottom + Spacing.four }]}
       >
         <Text style={styles.footer}>Track • Monitor • Understand</Text>
-        <Pressable
-          accessibilityRole="button"
-          onPress={onGetStarted}
-          style={({ pressed }) => [
-            styles.button,
-            pressed ? styles.buttonPressed : null,
-          ]}
-        >
-          <Text style={styles.buttonLabel}>Get Started</Text>
-        </Pressable>
+        <Button label="Get Started" onPress={() => router.push("/login")} />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    zIndex: 1000,
-    backgroundColor: Brand.primary,
+  screen: {
+    flex: 1,
+    backgroundColor: Brand.background,
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
@@ -196,12 +170,15 @@ const styles = StyleSheet.create({
   },
   circle: {
     borderWidth: 2,
-    borderColor: Brand.primaryLight,
+    borderColor: Brand.primary,
   },
   star: {
     position: "absolute",
     zIndex: 1,
-    color: Brand.foreground,
+    color: Brand.textPrimary,
+    textShadowColor: Brand.primary,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 10,
   },
   starTopLeft: {
     left: 28,
@@ -210,6 +187,8 @@ const styles = StyleSheet.create({
   starTopRight: {
     right: 36,
     fontSize: 26,
+    color: Brand.accent,
+    textShadowColor: Brand.accent,
   },
   starLowerLeft: {
     left: 48,
@@ -220,6 +199,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     zIndex: 1,
     paddingHorizontal: Spacing.four,
+  },
+  glow: {
+    position: "absolute",
+    width: 240,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: Brand.primary,
+    opacity: 0.35,
   },
   stage: {
     width: 220,
@@ -232,7 +219,10 @@ const styles = StyleSheet.create({
     backfaceVisibility: "hidden",
   },
   word: {
-    color: Brand.foreground,
+    color: Brand.textPrimary,
+    textShadowColor: Brand.accent,
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 18,
     fontSize: 60,
     fontWeight: 900,
     lineHeight: 72,
@@ -241,8 +231,7 @@ const styles = StyleSheet.create({
   },
   tagline: {
     marginTop: Spacing.three,
-    color: Brand.foreground,
-    opacity: 0.8,
+    color: Brand.textSecondary,
     fontSize: 16,
     textAlign: "center",
   },
@@ -256,25 +245,8 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   footer: {
-    color: Brand.foreground,
-    opacity: 0.6,
+    color: Brand.textMuted,
     fontSize: 13,
     textAlign: "center",
-  },
-  button: {
-    alignSelf: "stretch",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Brand.accent,
-    borderRadius: 999,
-    paddingVertical: Spacing.three,
-  },
-  buttonPressed: {
-    backgroundColor: Brand.accentHover,
-  },
-  buttonLabel: {
-    color: Brand.foreground,
-    fontSize: 17,
-    fontWeight: 600,
   },
 });

@@ -146,3 +146,14 @@ Then prove the gates:
 - CI workflow files
 - commitlint, tests, or rewriting the README's `npm install` instructions
 - Formatting or linting `node_modules`, `.expo`, `ios`, or `android`
+
+Manual checks:
+
+1. Profile tab shows dark theme, silhouette avatar (or placeholder), name, email, Edit Profile button, and Log out.
+2. Edit Profile opens with form fields pre-filled.
+3. Changing name/email and saving returns to Profile with the new values.
+4. Log out returns to Login.
+5. All buttons and surfaces match the existing purple-pink dark theme.
+6. No light backgrounds appear.ki
+
+Do not commit unless the user asks.

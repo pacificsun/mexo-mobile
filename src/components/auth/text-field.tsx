@@ -19,6 +19,7 @@ type TextFieldProps = {
   keyboardType?: TextInputProps["keyboardType"];
   textContentType?: TextInputProps["textContentType"];
   autoComplete?: TextInputProps["autoComplete"];
+  autoCapitalize?: TextInputProps["autoCapitalize"];
   onSubmitEditing?: () => void;
 };
 
@@ -31,6 +32,7 @@ export function TextField({
   keyboardType,
   textContentType,
   autoComplete,
+  autoCapitalize = "none",
   onSubmitEditing,
 }: TextFieldProps) {
   const [visible, setVisible] = useState(false);
@@ -44,7 +46,7 @@ export function TextField({
           value={value}
           onChangeText={onChangeText}
           secureTextEntry={hidden}
-          autoCapitalize="none"
+          autoCapitalize={autoCapitalize}
           autoCorrect={false}
           keyboardAppearance="dark"
           keyboardType={keyboardType}
